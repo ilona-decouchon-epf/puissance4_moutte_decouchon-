@@ -5,7 +5,7 @@ public class Jeton {
     private String couleur;
     
     //Créer un jeton de la couleur fournie, rouge ou jaune.
-    public void Jeton (String couleur){
+    public Jeton (String couleur){
         
         Scanner scanner = new Scanner(System.in);//PErmet de récupérer la saisie de l'uttiliateur
      
