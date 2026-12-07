@@ -46,6 +46,11 @@ public class Joueur {
         return nombreDesintegrateurs ;
     }
     public void gagnerDesintegrateur(){
-        
+        nombreDesintegrateurs++ ;
+    }
+    public void depenserDesintegrateur() {
+        if (nombreDesintegrateurs > 0){
+            nombreDesintegrateurs-- ;
+        }
     }
 }
