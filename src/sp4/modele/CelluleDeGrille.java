@@ -9,4 +9,8 @@ public class CelluleDeGrille {
     public static boolean desintegrateur;
     public static boolean trouNoir;
     
+    //Créer une cellule vide. Le jeton vaut null et les deux indicateurs sont faux.
+    private void CelluleDerille(){
+        Jeton =null;
+    }
 }
