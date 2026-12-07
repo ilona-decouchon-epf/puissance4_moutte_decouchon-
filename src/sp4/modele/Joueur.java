@@ -40,7 +40,7 @@ public class Joueur {
         }
     }
     public void remettreEnReserve(Jeton jeton) {
-        reserve.add(Jeton) ;
+        reserve.add(jeton) ;
     }
     public int getNombreDesintegrateurs() {
         return nombreDesintegrateurs ;

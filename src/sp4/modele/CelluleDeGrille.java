@@ -1,16 +1,26 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sp4.modele;
-
+import sp4.modele.Jeton ;
+import sp4.modele.Joueur ;
 
 public class CelluleDeGrille {
-    public static boolean desintegrateur;
-    public static boolean trouNoir;
+    private boolean desintegrateur;
+    private boolean trouNoir;
+    private Jeton jeton ;
     
-    //Créer une cellule vide. Le jeton vaut null et les deux indicateurs sont faux.
-    private void CelluleDerille(){
-        Jeton =null;
+    // cellule vide
+    public CelluleDeGrille() {
+        desintegrateur = false ;
+        trouNoir = false ;
+        jeton = null ;        
     }
+    public Jeton getJeton(){
+        return jeton ;
+    }
+    public boolean estOccupee (){
+        return jeton != null ;
+    }
+    public void placerJeton (Jeton jeton){
+        this.jeton = jeton ;
+    }
+    
 }

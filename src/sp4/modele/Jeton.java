@@ -8,7 +8,6 @@ public class Jeton {
     public Jeton (String couleur){
         this.couleur=couleur;
     }
-    
     public String getCouleur(){
         return couleur;
     }
