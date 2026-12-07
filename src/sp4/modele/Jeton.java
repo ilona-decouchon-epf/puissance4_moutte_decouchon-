@@ -6,17 +6,13 @@ public class Jeton {
     
     //Créer un jeton de la couleur fournie, rouge ou jaune.
     public Jeton (String couleur){
-        
-        Scanner scanner = new Scanner(System.in);//PErmet de récupérer la saisie de l'uttiliateur
-     
-        do{
-            System.out.println("choissisez une couleur : rouge ou jaune");
-            couleur = scanner.nextLine();//récupérer le texte
-            
-        }while (!couleur.equalsIgnoreCase("rouge")//while force l'uttilisateur a saisir une couleur valide
-            &&!couleur.equalsIgnoreCase("jaune"));//equalsIgnoreCase() compare les textes sans tenir compte des majuscule/minuscule
-        System.out.println("Vous avez choisi:" + couleur);        
+        this.couleur=couleur;
     }
+    
+    public String getCouleur(){
+        return couleur;
+    }
+
     
     
 }
