@@ -16,7 +16,7 @@ public class CelluleDeGrille {
     public Jeton getJeton(){
         return jeton ;
     }
-    public boolean estOccupee (){
+    public boolean estOccupee (){ 
         return jeton != null ;
     }
     public void placerJeton (Jeton jeton){
