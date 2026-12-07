@@ -15,10 +15,7 @@ public class Jeton {
             
         }while (!couleur.equalsIgnoreCase("rouge")//while force l'uttilisateur a saisir une couleur valide
             &&!couleur.equalsIgnoreCase("jaune"));//equalsIgnoreCase() compare les textes sans tenir compte des majuscule/minuscule
-        System.out.println("Vous avez choisi:" + couleur);
-                 
-       
-        
+        System.out.println("Vous avez choisi:" + couleur);        
     }
     
     
