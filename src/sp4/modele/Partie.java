@@ -5,5 +5,12 @@
 package sp4.modele;
 
 public class Partie {
+    private [] Joueur;
+    private plateauDeJeu plateau;
+    private Joueur joueurCourant;
+    private Joueur gagnant;
+    private String etat;
+    
+    p
     
 }
