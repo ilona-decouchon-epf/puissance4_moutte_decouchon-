@@ -1,6 +1,5 @@
 package sp4.modele;
 import sp4.modele.Jeton ;
-import sp4.modele.Joueur ;
 
 public class CelluleDeGrille {
     private boolean desintegrateur;
