@@ -47,14 +47,42 @@ public class Partie {
     public Joueur getJoueur(String couleur){
         if (couleur.equals("rouge") ){
             return joueurRouge ;
-        }else if (couleur.equals("jaune")){
+        }else{
             return joueurJaune ;
         }
     }
     public String getEtat(){
-        return etat;
+        if(etat.equals("en cours")){
+            return etat="en cours";
+        } if(etat.equals("victoire")){
+            return etat="victoire";
+        }else{
+            return etat="null";          
+        }
     }
     public Joueur getGagnant() {
-        return gagnant;
+        if(gagnant.equals(joueurRouge)){
+            return gagnant = joueurRouge;
+        } if(gagnant.equals(joueurJaune)){
+            return gagnant=joueurJaune;
+        }else{
+            return gagnant=null;
+        }
     }
+    public boolean poserJeton(int colonne){
+        
+    }
+    
+    public boolean recupererJeton(int ligne, int colonne){
+        
+    }
+    
+    public boolean desintegrerJeton(int ligne, int colonne){
+        CelluleDeGrille C = plateau.getCellule(ligne,colonne);
+         
+        }
+        
+    }
+    
+   
 }
