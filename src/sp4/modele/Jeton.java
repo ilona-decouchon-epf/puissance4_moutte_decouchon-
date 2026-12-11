@@ -11,7 +11,4 @@ public class Jeton {
     public String getCouleur(){
         return couleur;
     }
-
-    
-    
 }
