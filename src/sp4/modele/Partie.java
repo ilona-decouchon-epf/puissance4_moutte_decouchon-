@@ -73,7 +73,7 @@ public class Partie {
         }
     }
     public boolean poserJeton(int colonne){ 
-        return jeton ;
+        return true;
     } 
     }
     public boolean recupererJeton(int ligne, int colonne){
