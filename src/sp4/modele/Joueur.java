@@ -2,6 +2,9 @@ package sp4.modele;
 
 import java.util.ArrayList;
 import sp4.modele.Jeton ;
+import sp4.modele.CelluleDeGrille ;
+import sp4.modele.Partie ;
+import sp4.modele.PlateauDeJeu;
 
 public class Joueur {
     

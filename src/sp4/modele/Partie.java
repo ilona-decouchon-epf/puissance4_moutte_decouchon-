@@ -1,7 +1,10 @@
 package sp4.modele;
-import sp4.modele.Joueur;
-import sp4.modele.PlateauDeJeu;
+
 import java.util.Random;
+import sp4.modele.Jeton ;
+import sp4.modele.Joueur ;
+import sp4.modele.CelluleDeGrille ;
+import sp4.modele.PlateauDeJeu ;
 
 public class Partie {
     private Joueur joueurRouge ;
@@ -69,20 +72,14 @@ public class Partie {
             return gagnant=null;
         }
     }
-    public boolean poserJeton(int colonne){
-        
+    public boolean poserJeton(int colonne){ 
+        return jeton ;
+    } 
     }
-    
     public boolean recupererJeton(int ligne, int colonne){
-        
+   
     }
-    
     public boolean desintegrerJeton(int ligne, int colonne){
         CelluleDeGrille C = plateau.getCellule(ligne,colonne);
-         
-        }
-        
     }
-    
-   
-}
+
