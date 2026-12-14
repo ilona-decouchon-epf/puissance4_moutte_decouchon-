@@ -1,7 +1,10 @@
 package sp4.ihm;
 
-import java.awt.GridLayout ;
-import javax.swing.JButton ;
+import java.awt.Cursor;
+import java.awt.GridLayout;
+import java.util.Random;
+import javax.swing.JButton;
+
 import sp4.modele.PlateauDeJeu ;
 import sp4.modele.Partie ;
 import sp4.modele.Joueur ;
@@ -13,6 +16,7 @@ import sp4.modele.CelluleDeGrille ;
  */
 public class FenetreJeu extends javax.swing.JFrame {
     private Partie partie ; // null tant que personne n’a démarré
+    
     private final JButton[] boutonsPose = new JButton[7];
     private final CelluleGraphique[][] cases = new CelluleGraphique[6][7];
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreJeu.class.getName());
