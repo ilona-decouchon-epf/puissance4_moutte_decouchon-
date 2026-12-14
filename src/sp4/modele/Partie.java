@@ -153,15 +153,19 @@ public class Partie {
             return false;
         }
         if(!plateau.estDansPlateau(ligne, colonne)){
+            return false;
+        }
+        
+        if(joueurCourant.getNombreDesintegrateurs()==0){
+            return false;
+        }
+        
+        CelluleDeGrille cellule = plateau.getCellule(ligne,colonne);
+        
+        if(!cellule.estOccupee()){
+            return false;
+        }
     }    
     
-    
-      public boolean recupererJeton(int ligne, int colonne){
-     return false;
-    }
-    public boolean desintegrerJeton(int ligne, int colonne){
-        CelluleDeGrille C = plateau.getCellule(ligne,colonne);
-        return false;
-    }
 
 }
