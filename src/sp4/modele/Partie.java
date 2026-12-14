@@ -165,7 +165,60 @@ public class Partie {
         if(!cellule.estOccupee()){
             return false;
         }
+        
+        //Vérifier que le jeton appartient à l'adversaire
+        if(cellule.getJeton().getCouleur().equals(joueurCourant.getCouleur())){
+            return false;
+        }
+        
+        joueurCourant.depenserDesintegrateur();
+        
+        plateau.retirerJetonEtTasser(ligne,colonne);
+        
+        terminerTour();
+        
+        return true;
     }    
+    
+    //TERMINER LE TOUR
+    
+    private void terminerTour(){
+        boolean rougeAligne = plateau.aAlignement("rouge");
+        boolean jauneAligne  = plateau.aAlignement("jaune");
+        
+        if(rougeAligne && jauneAligne){
+            
+            //Si les deux joueurs ont un alignement,le joueur qui vient de jouer vient de perdre
+            if(joueurCourant == joueurs[0]){
+            gagnant = joueurs[1];
+            }else{
+            gagnant = joueurs[0];
+            }
+            etat = "victoire";
+            return;
+        }
+        if(rougeAligne){
+            gagnant = joueurs[0];
+            etat = "victoire";
+            return;
+        }
+        
+        if(jauneAligne){
+            gagnant = joueurs[1];
+            etat = "victoire";
+            return;
+        }
+        
+        //Changement de joueur
+        if(joueurCourant == joueurs[0]){
+            joueurCourant = joueurs[1];
+        }else{
+            joueurCourant = joueurs[0];
+        }
+        
+        //Vérifier si le prochain joueur peut jouer
+        if(!peutJouer)
+    }
     
 
 }
