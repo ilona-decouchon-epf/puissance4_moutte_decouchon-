@@ -1,6 +1,8 @@
 package sp4.modele;
 
 import java.util.Random;
+import java.util.ArrayList;
+import java.util.Collections;
 import sp4.modele.Jeton;
 import sp4.modele.Joueur;
 import sp4.modele.CelluleDeGrille;
@@ -8,8 +10,8 @@ import sp4.modele.PlateauDeJeu;
 
 public class Partie {
 
-    private Joueur [] joueurs;
-    private PlateauDeJeu plateau;
+    private final Joueur [] joueurs;// final permet simplement de remplacer plateau par un autre objet aprés son initialisation
+    private final PlateauDeJeu plateau;
     private Joueur joueurCourant;
     private Joueur gagnant;
     private String etat;
@@ -30,16 +32,8 @@ public class Partie {
             joueurCourant = joueurs[1];
         }
         //Placer les effets disponibles
-        for (int a = 1; a <= 3; a++) {
-            int i = hasard.nextInt(5);
-            int j = hasard.nextInt(6);
-            CelluleDeGrille ca = plateau.getCellule(i, j);
-            if (ca.aDesintegrateur() == false) {
-                ca.placerDesintegrateur();
-            } else {
-                a--;
-            }
-        }
+        
+        placerEffets(hasard);
         
         //ACCESSEURS
         
@@ -66,25 +60,11 @@ public class Partie {
     }
 
     public String getEtat() {
-        if (etat.equals("en cours")) {
-            return etat = "en cours";
-        }
-        if (etat.equals("victoire")) {
-            return etat = "victoire";
-        } else {
-            return etat = "null";
-        }
+        return etat;
     }
 
     public Joueur getGagnant() {
-        if (gagnant.equals(joueurs[0])) {
-            return gagnant = joueurs[0];
-        }
-        if (gagnant.equals(joueurs[1])) {
-            return gagnant = joueurs[1];
-        } else {
-            return gagnant = null;
-        }
+        return gagnant;
     }
 
     public boolean poserJeton(int colonne) {
@@ -259,16 +239,37 @@ public class Partie {
     
     //PLACER LES EFFETS SPECIAUX
     private void placerEffets(Random hasard){
-        ArrayList<Integrer>positions = new ArrayList<>();
+        ArrayList<Integer>positions = new ArrayList<>();
+        //Integer permet de stocker des nombres entiers dans une ArrayList
+        
         
         //Ajouter les 42 positions
+        for(int i = 0; i < 42; i++){
+            positions.add(i);
+        }
+        
+        //Mélanger les posistions
+        Collections.shuffle(positions, hasard);
+        
+        //Placer les 5 trous noirs
         for(int i = 0; i < 5; i++){
             
             int position = positions.get(i);
             
+            int ligne = position / 7;
+            int colonne = position % 7;
+            
+            plateau.getCellule(ligne, colonne).placerTrouNoir();
         }
         
+        //Placer 2 désintégrateur sur des trous noir
+        for(int i = 0; i < 2; i++){
+            int position = positions.get(i);
+            
+            int ligne =position / 7;
+            int colonne = position % 7;
+            
+            plateau.getCellule(ligne,colonne).placerDesintegrateur();
+        }
     }
-    
-
 }
