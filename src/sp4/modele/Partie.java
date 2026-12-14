@@ -217,7 +217,57 @@ public class Partie {
         }
         
         //Vérifier si le prochain joueur peut jouer
-        if(!peutJouer)
+        if(!peutJouer(joueurCourant)){
+            etat="nulle";
+        }
+    }
+    
+    //VERIFIER SI UN OUEUR PEUT JOUER
+    
+    private boolean peutJouer(Joueur joueur){
+        //Vérifier si le joueur peut poser un jeton
+        
+       if(joueur.getNombreJetons()>0){
+           
+           for(int colonne = 0;colonne<PlateauDeJeu.NB_COLONNES;colonne++){
+               if(plateau.trouverLigneDisponible(colonne)!=-1){
+                   return true;
+               }
+           }
+       }
+       
+       //Vérifier la récupération et la désintégration
+       for (int ligne = 0; ligne<PlateauDeJeu.NB_LIGNES;ligne++){
+           for(int colonne = 0; colonne<PlateauDeJeu.NB_COLONNES;colonne++){
+               
+               CelluleDeGrille cellule = plateau.getCellule(ligne,colonne);
+               if (cellule.estOccupee()){
+                   
+                   String couleur = cellule.getJeton().getCouleur();
+                   
+                   if(couleur.equals(joueur.getCouleur())){
+                       return true;
+                   }
+                   if(joueur.getNombreDesintegrateurs()>0){
+                       return true;
+                   }
+               }
+           }
+       }
+       return false;
+    }
+    
+    //PLACER LES EFFETS SPECIAUX
+    private void placerEffets(Random hasard){
+        ArrayList<Integrer>positions = new ArrayList<>();
+        
+        //Ajouter les 42 positions
+        for(int i = 0; i < 5; i++){
+            
+            int position = positions.get(i);
+            
+        }
+        
     }
     
 
