@@ -8,23 +8,26 @@ import sp4.modele.PlateauDeJeu;
 
 public class Partie {
 
-    private Joueur joueurRouge;
-    private Joueur joueurJaune;
+    private Joueur [] joueurs;
     private PlateauDeJeu plateau;
     private Joueur joueurCourant;
     private Joueur gagnant;
     private String etat;
 
+    // CONSTRIUCTEUR
     public Partie(String nomRouge, String nomJaune, Random hasard) {
-        joueurRouge = new Joueur(nomRouge, "rouge");
-        joueurJaune = new Joueur(nomJaune, "jaune");
+        joueurs = new Joueur [2];
+        
+        joueurs[0] = new Joueur(nomRouge,"rouge");
+        joueurs[1] = new Joueur(nomJaune,"jaune");
+        
         plateau = new PlateauDeJeu();
 
         //Tirer au hasard le premier joueur
         if (hasard.nextBoolean()) {
-            joueurCourant = joueurRouge;
+            joueurCourant = joueurs[0];
         } else {
-            joueurCourant = joueurJaune;
+            joueurCourant = joueurs[1];
         }
         //Placer les effets disponibles
         for (int a = 1; a <= 3; a++) {
@@ -37,6 +40,9 @@ public class Partie {
                 a--;
             }
         }
+        
+        //ACCESSEURS
+        
         // Initialiser le gagnant
         gagnant = null;
         //Initialiser l'état de la partie 
@@ -53,9 +59,9 @@ public class Partie {
 
     public Joueur getJoueur(String couleur) {
         if (couleur.equals("rouge")) {
-            return joueurRouge;
+            return joueurs[0];
         } else {
-            return joueurJaune;
+            return joueurs[1];
         }
     }
 
@@ -71,19 +77,85 @@ public class Partie {
     }
 
     public Joueur getGagnant() {
-        if (gagnant.equals(joueurRouge)) {
-            return gagnant = joueurRouge;
+        if (gagnant.equals(joueurs[0])) {
+            return gagnant = joueurs[0];
         }
-        if (gagnant.equals(joueurJaune)) {
-            return gagnant = joueurJaune;
+        if (gagnant.equals(joueurs[1])) {
+            return gagnant = joueurs[1];
         } else {
             return gagnant = null;
         }
     }
 
     public boolean poserJeton(int colonne) {
+        if(!etat.equals("en cours")){
+            return false;
+        }
+        if(colonne < 0 || colonne >= PlateauDeJeu.NB_COLONNES){
+            return false;
+        }
+        if(joueurCourant.getNombreJetons()==0){
+            return false;
+        }
+        int ligne = plateau.trouverLigneDisponible(colonne);
+         if(ligne == -1 ){
+             return false;
+         }
+         CelluleDeGrille cellule = plateau.getCellule(ligne, colonne);
+         
+         Jeton jeton = joueurCourant.retirerJetonReserve();
+         
+         // Récupérer un désintegrateur
+         if(cellule.aDesintegrateur()){
+             joueurCourant.gagnerDesintegrateur();
+             cellule.retirerDesintegrateur();
+         }
+         
+         //Vérifier le trou noir
+         if(cellule.aTrouNoir()){
+             cellule.retirerTrouNoir();
+             //Le jeton disparait
+         }else{
+             cellule.placerJeton(jeton);
+         }
+         terminerTour();
+         return true;
+    }
+    
+    //RECUPERER UN JETON
+    
+    public boolean recupererJeton(int ligne, int colonne){
+        if(!etat.equals("en cours")){
+            return false;
+        }
+        CelluleDeGrille cellule = plateau.getCellule(ligne,colonne);
+        
+        if(!cellule.estOccupee()){
+            return false;
+        }
+        
+        //Vérifier la couleur du jeton
+        if(!cellule.getJeton().getCouleur().equals(joueurCourant.getCouleur())){
+            return false;
+        }
+        Jeton jeton = plateau.retirerJetonEtTasser(ligne,colonne); 
+        joueurCourant.remettreEnReserve(jeton);
+        terminerTour();
+        
         return true;
     }
+    
+    //DESINTEGRER UN JETON
+    
+    public boolean desintegrerJeton(int ligne, int colonne){
+        
+        if(!etat.equals("en cours")){
+            return false;
+        }
+        if(!plateau.estDansPlateau(ligne, colonne)){
+    }    
+    
+    
       public boolean recupererJeton(int ligne, int colonne){
      return false;
     }

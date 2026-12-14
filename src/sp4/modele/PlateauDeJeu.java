@@ -79,7 +79,7 @@ public class PlateauDeJeu {
         }
         return false;
     }
-    private Jeton retirerJetonEtTasser(int ligne, int colonne) {
+    public Jeton retirerJetonEtTasser(int ligne, int colonne) {
         // on fait tomber le jeton du dessus de celui qu'on a retiré
         Jeton jetonRetire = cellules[ligne][colonne].retirerJeton(); // retirer le jeton
         for (int l = ligne; l < NB_LIGNES - 1; l++) {

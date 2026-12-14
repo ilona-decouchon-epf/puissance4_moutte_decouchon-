@@ -20,7 +20,7 @@ public class Joueur {
         
         //créer 24 jeton dans la réserve
         reserve = new ArrayList<>() ;
-        for (int i = 0; i <= 24; i++) {
+        for (int i = 0; i < 24; i++) {
             reserve.add(new Jeton(couleur));
         }
         nombreDesintegrateurs = 0 ;
