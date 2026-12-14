@@ -34,6 +34,8 @@ public class FenetreJeu extends javax.swing.JFrame {
     for(int c=0 ; c<7 ; c++) {
         JButton b = new JButton(String.valueOf(c+1));
         boutonsPose[c] = b;
+        final int colonne = c ;
+        b.addActionListener(e -> traiterPose(colonne));
         b.setEnabled(false);
         panneauColonnes.add(b);
     }
@@ -43,18 +45,105 @@ public class FenetreJeu extends javax.swing.JFrame {
         panneauGrille.setLayout(new GridLayout(6,7));
         for(int l=5 ; l>=0 ; l--) {
             for(int c=0 ; c<7 ; c++) {
-                CelluleGraphique b =
-                        new CelluleGraphique(
-                                plateau.getCellule(l,c),
-                                l,
-                                c);
+                CelluleGraphique b = new CelluleGraphique(plateau.getCellule(l,c), l, c);
                 cases[l][c] = b;
+                b.addActionListener(e-> traiterCase(b.getLigne(), b.getColonne()));
                 b.setEnabled(false);
                 panneauGrille.add(b);
             }
         }
         panneauGrille.revalidate();
         panneauGrille.repaint();
+    }
+    
+    public String stocks (Joueur j){
+        return j.getNombreJetons() + "jeton / " + j.getNombreDesintegrateurs() +"désintégrateur(s)";
+    }
+    
+    private void rafraichirAffichage (){
+        Joueur rouge = partie.getJoueur("rouge");
+        Joueur jaune = partie.getJoueur("jaune");
+        
+        lblRouge.setText(rouge.getNom() + " (rouge)");
+        lblJaune.setText(jaune.getNom() + " (jaune)");
+        
+        lblStockRouge.setText(stocks(rouge));
+        lblStockJaune.setText(stocks(jaune));
+
+        if ("victoire".equals(partie.getEtat())) {
+            lblTour.setText("Victoire de "+ partie.getGagnant().getNom());
+        } else if ("nulle".equals(partie.getEtat())) {
+            lblTour.setText("Match nul");
+        } else {
+            lblTour.setText("Au tour de "+ partie.getJoueurCourant().getNom());
+        }
+        for (CelluleGraphique[] rangee : cases) {
+            for (CelluleGraphique b : rangee) {
+                b.actualiserIcone();
+            }
+        }
+        actualiserCommandes();
+    }
+    
+    private void traiterPose(int c) {
+        String nom =partie.getJoueurCourant().getNom();
+        boolean ok = partie.poserJeton(c);
+        txtMessage.setText(ok? nom + " a joué en colonne " + (c + 1): "Pose refusée.");
+        rafraichirAffichage();
+    }
+    
+    private void traiterCase(int l, int c) {
+
+        Joueur joueur =
+                partie.getJoueurCourant();
+
+        CelluleDeGrille cible =
+                partie.getPlateau()
+                        .getCellule(l, c);
+
+        if (!cible.estOccupee()) {
+            return;
+        }
+
+        boolean aSoi =
+                joueur.getCouleur().equals(
+                        cible.getJeton().getCouleur());
+
+        boolean ok;
+        String action;
+        if (aSoi) {
+            ok = partie.recupererJeton(l, c);
+            action =" a récupéré un jeton.";
+        } else {
+            ok = partie.desintegrerJeton(l, c);
+            action = " a désintégré un jeton adverse.";
+        }
+        txtMessage.setText(ok? joueur.getNom() + action: "Action refusée.");
+        rafraichirAffichage();
+    }
+    
+    private void actualiserCommandes() {
+        boolean enCours = "en cours".equals(partie.getEtat());
+        Joueur j = partie.getJoueurCourant();
+        PlateauDeJeu p = partie.getPlateau();
+        for (int c = 0; c < 7; c++) {
+            boolean poser =enCours && j.getNombreJetons() > 0 && p.trouverLigneDisponible(c) >= 0;
+            boutonsPose[c].setEnabled(poser);
+            for (int l = 0; l < 6; l++) {
+                CelluleDeGrille cellule = p.getCellule(l, c);
+                boolean occupee = cellule.estOccupee();
+                boolean aSoi = occupee && j.getCouleur().equals(cellule.getJeton().getCouleur());
+                boolean actif = enCours && occupee && (aSoi || j.getNombreDesintegrateurs() > 0);
+                CelluleGraphique b = cases[l][c];
+                b.setEnabled(actif);
+                b.setCursor(Cursor.getPredefinedCursor(actif ? Cursor.HAND_CURSOR : Cursor.DEFAULT_CURSOR));
+                String aide = "Ligne "+ (l + 1)+ ", colonne " + (c + 1);
+                if (actif) {
+                    aide += aSoi ? " : récupérer" : " : désintégrer";
+                }
+                b.setToolTipText(aide);
+            }
+        }
     }
     /**
      * This method is called from within the constructor to initialize the form.
