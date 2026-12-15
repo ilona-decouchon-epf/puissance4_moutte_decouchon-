@@ -110,22 +110,22 @@
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" attributes="0">
-                  <EmptySpace min="-2" pref="84" max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="1" attributes="0">
-                      <Component id="lblJoueurRouge" min="-2" max="-2" attributes="0"/>
-                      <Component id="lblJoueurJaune" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace pref="147" max="32767" attributes="0"/>
+                  <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="champRouge" alignment="1" min="-2" pref="71" max="-2" attributes="0"/>
-                      <Component id="champJaune" alignment="1" min="-2" pref="71" max="-2" attributes="0"/>
+                      <Component id="btnDemarrer" alignment="0" min="-2" max="-2" attributes="0"/>
+                      <Group type="102" alignment="0" attributes="0">
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Component id="lblJoueurRouge" alignment="0" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblJoueurJaune" alignment="0" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <EmptySpace min="-2" pref="52" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Component id="champJaune" min="-2" pref="71" max="-2" attributes="0"/>
+                              <Component id="champRouge" min="-2" pref="71" max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
                   </Group>
-                  <EmptySpace min="-2" pref="66" max="-2" attributes="0"/>
-              </Group>
-              <Group type="102" alignment="1" attributes="0">
                   <EmptySpace max="32767" attributes="0"/>
-                  <Component id="btnDemarrer" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="148" max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -152,14 +152,14 @@
       <SubComponents>
         <Component class="javax.swing.JLabel" name="lblJoueurRouge">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Nom joueur 1"/>
+            <Property name="text" type="java.lang.String" value="Nom du joueur 1"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="champRouge">
         </Component>
         <Component class="javax.swing.JLabel" name="lblJoueurJaune">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Nom joueur 2"/>
+            <Property name="text" type="java.lang.String" value="Nom du joueur 2"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="champJaune">
@@ -261,7 +261,7 @@
                       <Component id="lblTour" min="-2" max="-2" attributes="0"/>
                       <Component id="jScrollPane1" alignment="0" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace max="32767" attributes="0"/>
+                  <EmptySpace pref="201" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>

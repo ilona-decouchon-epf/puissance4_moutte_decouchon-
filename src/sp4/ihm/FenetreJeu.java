@@ -200,9 +200,9 @@ public class FenetreJeu extends javax.swing.JFrame {
         panneauCreation.setBackground(new java.awt.Color(255, 255, 204));
         panneauCreation.setBorder(javax.swing.BorderFactory.createTitledBorder("panneauCreation"));
 
-        lblJoueurRouge.setText("Nom joueur 1");
+        lblJoueurRouge.setText("Nom du joueur 1");
 
-        lblJoueurJaune.setText("Nom joueur 2");
+        lblJoueurJaune.setText("Nom du joueur 2");
 
         btnDemarrer.setText("Démarrer la partie");
         btnDemarrer.addActionListener(this::btnDemarrerActionPerformed);
@@ -212,19 +212,18 @@ public class FenetreJeu extends javax.swing.JFrame {
         panneauCreationLayout.setHorizontalGroup(
             panneauCreationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panneauCreationLayout.createSequentialGroup()
-                .addGap(84, 84, 84)
-                .addGroup(panneauCreationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblJoueurRouge)
-                    .addComponent(lblJoueurJaune))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 147, Short.MAX_VALUE)
+                .addContainerGap()
                 .addGroup(panneauCreationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(champRouge, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(champJaune, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(66, 66, 66))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panneauCreationLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnDemarrer)
-                .addGap(148, 148, 148))
+                    .addComponent(btnDemarrer)
+                    .addGroup(panneauCreationLayout.createSequentialGroup()
+                        .addGroup(panneauCreationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblJoueurRouge)
+                            .addComponent(lblJoueurJaune))
+                        .addGap(52, 52, 52)
+                        .addGroup(panneauCreationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(champJaune, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(champRouge, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panneauCreationLayout.setVerticalGroup(
             panneauCreationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -301,7 +300,7 @@ public class FenetreJeu extends javax.swing.JFrame {
                 .addGroup(panneauPartieLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTour)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(201, Short.MAX_VALUE))
         );
         panneauPartieLayout.setVerticalGroup(
             panneauPartieLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
