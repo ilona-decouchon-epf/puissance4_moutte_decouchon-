@@ -200,6 +200,9 @@ public class Partie {
         if(!peutJouer(joueurCourant)){
             etat="nulle";
         }
+        System.out.println("Etat : " + etat);
+        System.out.println("Rouge : " + plateau.aAlignement("rouge"));
+        System.out.println("Jaune : " + plateau.aAlignement("jaune"));
     }
     
     //VERIFIER SI UN OUEUR PEUT JOUER

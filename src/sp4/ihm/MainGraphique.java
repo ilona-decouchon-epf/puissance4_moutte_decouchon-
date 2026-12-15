@@ -8,7 +8,10 @@ import javax.swing.SwingUtilities;
 
 public class MainGraphique {
     
-    public static void main (String[] args){
-        javax.swing.SwingUtilities.invokeLater(() -> new FenetreJeu().setVisible(true));
-    }
-}
+    public static void main(String[] args) {
+
+        System.out.println(CelluleGraphique.class.getResource("/images/celluleVide.png"));
+        javax.swing.SwingUtilities.invokeLater(() -> {
+        new FenetreJeu().setVisible(true);
+    });
+    }}
